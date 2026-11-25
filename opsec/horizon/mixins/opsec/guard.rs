@@ -248,11 +248,10 @@ pub(crate) fn on_packet(game: &mut crate::game::Game<'_>, packet: &super::C) -> 
     }
     log::info!("OpSec: pack {} blocked ({blocked} so far): {reason}", push.url);
     // As a download that failed: accepted, then failed, as vanilla answers one.
-    // UNVERIFIED: the serverbound packet and its action enum are named as
-    // Mojang's `ServerboundResourcePackPacket` and its `Action`.
-    use horizon_protocol::packets::common::{ResourcePack, ResourcePackAction};
-    for action in [ResourcePackAction::Accepted, ResourcePackAction::FailedDownload] {
-        let reply = super::S::ResourcePack(ResourcePack { id: push.id, action });
+    // ServerboundResourcePackPacket.Action ordinals: 3 ACCEPTED, 2 FAILED_DOWNLOAD.
+    use horizon_protocol::packets::configuration::ResourcePackResponse;
+    for action in [3, 2] {
+        let reply = super::S::ResourcePack(ResourcePackResponse { id: push.id, action });
         if let Err(e) = game.native_send_packet(reply) {
             log::warn!("OpSec: the pack answer was not sent: {e}");
         }

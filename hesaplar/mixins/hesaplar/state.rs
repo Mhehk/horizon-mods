@@ -524,11 +524,13 @@ pub(crate) fn key(game: &super::Game<'_>, key: &str) -> bool {
 
 /// The UUID Horizon plays as now.
 fn horizon_current(game: &super::Game<'_>) -> Option<u128> {
-    game.account.as_ref().map(|a| a.uuid)
+    let _ = game;
+    horizon_client::auth::current().map(|a| a.uuid)
 }
 
 /// Horizon plays as `a` from now on (the next server joined uses it).
 fn horizon_switch(game: &mut super::Game<'_>, a: &Account, token: &str) -> Result<(), String> {
-    game.account = Some(horizon_client::auth::Account { name: a.name.clone(), uuid: a.uuid, access_token: token.to_owned() });
+    let _ = game;
+    horizon_client::auth::hesaplar_override::set(horizon_client::auth::AuthSession::new(&a.name, a.uuid, token));
     Ok(())
 }

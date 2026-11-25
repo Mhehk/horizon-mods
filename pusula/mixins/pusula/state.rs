@@ -213,9 +213,9 @@ fn look_at(game: &super::Game<'_>, looks: &mut HashMap<u32, Look>, x: i32, y: i3
     }
     // UNVERIFIED: a state's id, as Eksen's `parse_state(..).id()` reads it;
     // `state_string` is Eksen's guess too.
-    let key = u32::from(state.id());
+    let key = state.0;
     Some(*looks.entry(key).or_insert_with(|| {
-        let text: String = facts.state_string(state);
+        let text: String = game.state_string(state);
         core::look(&text)
     }))
 }
