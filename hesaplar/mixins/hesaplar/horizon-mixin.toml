@@ -23,6 +23,22 @@ name = "hesaplar"
 source = "state.rs"
 visibility = "pub(crate)"
 
+# The picked account, kept beside the game's own in horizon-client-render's auth.rs.
+[[module]]
+id = "auth_override"
+file = "crates/horizon-client-render/src/auth.rs"
+name = "hesaplar_override"
+source = "auth_override.rs"
+visibility = "pub"
+
+[[injection]]
+id = "auth"
+kind = "HEAD"
+cancellable = true
+target = "horizon_client_render::auth::current"
+helper = "auth.rs"
+bindings = []
+
 [[injection]]
 id = "list"
 kind = "HEAD"

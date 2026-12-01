@@ -58,8 +58,8 @@ impl magic::Blocks for GameBlocks<'_, '_> {
         // UNVERIFIED (Horizon guesses, see below): the state as a command
         // writes it (`minecraft:oak_stairs[facing=east,half=bottom]`), and
         // whether it is solid (stone, glass panes; not flowers or water).
-        let text: String = game.res.facts().state_string(state);
-        let solid: bool = game.res.facts().is_solid(state);
+        let text: String = game.state_string(state);
+        let solid: bool = game.res.facts().get(state).legacy_solid;
         let (id, props) = match text.split_once('[') {
             Some((id, rest)) => (id.to_owned(), rest.trim_end_matches(']').to_owned()),
             None => (text, String::new()),
@@ -86,7 +86,7 @@ impl magic::Blocks for GameBlocks<'_, '_> {
 /// as AxiomPaper reads ids; None when the game does not know it.
 fn horizon_state_id(game: &super::Game<'_>, block: &str) -> Option<u32> {
     let block = if block.contains(':') { block.to_owned() } else { format!("minecraft:{block}") };
-    game.res.facts().parse_state(&block).map(|s| u32::from(s.id()))
+    super::render_control::parse_state(game.pack.assets.registry, &block).ok().map(|s| s.0)
 }
 
 /// The camera the world was last drawn from: position, yaw, pitch and
